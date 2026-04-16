@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Claude Code Opus 4.7 + WARP + xhigh + Ultrareview + SINAPSE — Guia 2026</title>
+  <meta name="description" content="O setup definitivo de devops com IA em 2026. WARP terminal + Claude Code com Opus 4.7, /effort xhigh, /security-review e o framework SINAPSE com 18 squads e 175+ agentes. Por @eusoier." />
+  <meta name="author" content="@eusoier" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Claude Code Opus 4.7 + WARP + xhigh + Ultrareview + SINAPSE" />
+  <meta property="og:description" content="O stack mais forte de devops com IA publicamente disponivel em 2026. Setup completo em 12 minutos." />
+  <meta property="og:url" content="https://matheus-soier.github.io/claude-opus-4-7-warp-sinapse/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Code Opus 4.7 + WARP + xhigh + Ultrareview + SINAPSE" />
+  <meta name="twitter:description" content="O stack mais forte de devops com IA publicamente disponivel em 2026." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --fg-soft: #2a2a2a;
+      --text-2: #6e6e6e;
+      --text-3: #9a9a9a;
+      --surface: #f7f7f7;
+      --surface-2: #fafafa;
+      --border: #e5e5e5;
+      --border-strong: #d4d4d4;
+      --accent: #1a1a1a;
+      --accent-fg: #ffffff;
+      --code-bg: #0e0e10;
+      --code-fg: #f5f5f7;
+      --code-line: #2a2a30;
+      --code-green: #4ade80;
+      --code-blue: #60a5fa;
+      --code-purple: #c084fc;
+      --code-orange: #fb923c;
+      --code-pink: #f472b6;
+      --code-comment: #6b7280;
+      --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.04);
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 1px -1px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.08);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --radius-lg: 14px;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+    ::selection { background: rgba(26,26,26,0.12); }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    /* ── LAYOUT ── */
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px) { .shell { padding: 0 40px; } }
+
+    /* ── NAVBAR ── */
+    .nav {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+    .nav-inner {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: 999px;
+      padding: 6px 6px 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      padding: 0 8px;
+    }
+    .nav-links {
+      display: none;
+      gap: 2px;
+      align-items: center;
+    }
+    @media (min-width: 720px) { .nav-links { display: inline-flex; } }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(26,26,26,0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--surface); color: var(--fg); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 140px 0 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 800px 300px at 50% 0%, rgba(26,26,26,0.04), transparent 70%),
+        linear-gradient(180deg, transparent 60%, #fafafa 100%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(26,26,26,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,26,26,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 700px 400px at 50% 50%, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 700px 400px at 50% 50%, black 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      border-radius: 999px;
+      padding: 4px 4px 4px 4px;
+      font-size: 12px;
+    }
+    .pill-badge .new {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: 500;
+      font-size: 11px;
+    }
+    .pill-badge .text { padding: 0 10px 0 2px; color: var(--fg); font-weight: 400; }
+
+    .hero h1 {
+      margin-top: 24px;
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #1a1a1a 0%, #525252 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      max-width: 620px;
+      margin: 28px auto 0;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+
+    .cta-row {
+      margin-top: 36px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+    .btn-ghost {
+      background: #fff;
+      color: var(--fg);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-ghost:hover { background: var(--surface); }
+    .btn .arrow { width: 14px; height: 14px; }
+
+    .trust-row {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    /* ── SECTION ── */
+    section.block {
+      padding: 80px 0;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      max-width: 800px;
+    }
+    .section-sub {
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-2);
+      max-width: 620px;
+    }
+
+    /* ── STACK GRID ── */
+    .stack-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .stack-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stack-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stack-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .stack-card .num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: 0.05em;
+    }
+    .stack-card h3 {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .stack-card p {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+    .stack-card .tag-row { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .micro-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-2);
+    }
+
+    /* ── STEP ── */
+    .step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 900px) { .step { grid-template-columns: 280px 1fr; gap: 56px; } }
+    .step:first-of-type { border-top: 0; padding-top: 0; }
+    .step-meta {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-3);
+      letter-spacing: 0.05em;
+    }
+    .step-title {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .step-time {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .step-body { font-size: 15px; line-height: 1.7; color: var(--fg); }
+    .step-body p { color: var(--text-2); margin-bottom: 14px; }
+    .step-body p strong { color: var(--fg); font-weight: 600; }
+    .step-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .step-body ul { padding-left: 20px; margin-bottom: 14px; color: var(--text-2); font-size: 14px; }
+    .step-body ul li { margin-bottom: 6px; }
+    .step-body ul li strong { color: var(--fg); }
+    .step-body code:not(pre code) {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--fg);
+    }
+
+    /* ── TERMINAL BLOCK ── */
+    .terminal {
+      background: var(--code-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 16px 0 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #1f1f24;
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #16161a;
+      border-bottom: 1px solid var(--code-line);
+    }
+    .terminal-dots { display: inline-flex; gap: 6px; }
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #3a3a40;
+    }
+    .terminal-dots span:nth-child(1) { background: #ff5f56; }
+    .terminal-dots span:nth-child(2) { background: #ffbd2e; }
+    .terminal-dots span:nth-child(3) { background: #27c93f; }
+    .terminal-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #6b7280;
+      letter-spacing: 0.05em;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.05);
+      color: #d4d4d8;
+      border: 1px solid #2a2a30;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .copy-btn.copied { background: #14532d; border-color: #166534; color: #86efac; }
+    pre.code {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--code-fg);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ln-prompt { color: var(--code-green); user-select: none; margin-right: 8px; }
+    .ln-comment { color: var(--code-comment); }
+    .ln-cmd { color: var(--code-fg); }
+    .ln-flag { color: var(--code-purple); }
+    .ln-str { color: var(--code-orange); }
+    .ln-key { color: var(--code-blue); }
+    .ln-pink { color: var(--code-pink); }
+    .ln-out { color: #9ca3af; }
+
+    /* ── CALLOUT ── */
+    .callout {
+      margin: 18px 0;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--fg);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--fg-soft);
+    }
+    .callout strong { color: var(--fg); }
+    .callout.warn { border-left-color: #ea580c; background: #fff7ed; border-color: #fed7aa; color: #7c2d12; }
+    .callout.warn strong { color: #7c2d12; }
+    .callout.tip { border-left-color: #16a34a; background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+    .callout.tip strong { color: #14532d; }
+
+    /* ── COMPARISON TABLE ── */
+    .compare {
+      margin-top: 16px;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-xs);
+    }
+    .compare table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .compare th, .compare td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .compare th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--fg);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .compare tr:last-child td { border-bottom: 0; }
+    .compare td .check { color: #16a34a; font-weight: 600; }
+    .compare td .x { color: #9a9a9a; }
+    .compare td.num { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
+
+    /* ── CHEAT SHEET ── */
+    .cheat-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) { .cheat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .cheat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+    }
+    .cheat-card h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cheat-list { display: flex; flex-direction: column; gap: 8px; }
+    .cheat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .cheat-item:last-child { border-bottom: 0; }
+    .cheat-item code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .cheat-item span { color: var(--text-2); text-align: right; }
+
+    /* ── FAQ ── */
+    .faq { margin-top: 36px; border-top: 1px solid var(--border); }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .faq-q .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      color: var(--text-3);
+    }
+    .faq-item.open .faq-q .icon { transform: rotate(45deg); color: var(--fg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a {
+      max-height: 600px;
+      padding-bottom: 22px;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      position: relative;
+      padding: 100px 0 120px;
+      background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .final-cta-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(26,26,26,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,26,26,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 600px 400px at 50% 50%, black 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 600px 400px at 50% 50%, black 20%, transparent 75%);
+      pointer-events: none;
+    }
+    .final-cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .final-cta h2 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--fg);
+    }
+    .final-cta p {
+      margin-top: 22px;
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+    .final-cta .meta-row {
+      margin-top: 28px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .final-cta .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      font-size: 13px;
+      box-shadow: var(--shadow-xs);
+    }
+    .final-cta .stat strong { font-weight: 700; color: var(--fg); }
+    .final-cta .stat span { color: var(--text-2); }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    @media (min-width: 720px) {
+      .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+    .footer a { color: var(--fg); font-weight: 500; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── TOC (mobile bottom bar) ── */
+    .toc {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+    .toc ol { padding-left: 18px; font-size: 14px; }
+    .toc li { padding: 4px 0; color: var(--text-2); }
+    .toc li a { color: var(--fg); font-weight: 500; }
+    .toc li a:hover { text-decoration: underline; }
+
+    /* utility */
+    .mt-8 { margin-top: 32px; }
+    .text-center { text-align: center; }
+    .max-w-2xl { max-width: 720px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="nav" aria-label="Navegacao principal">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">SINAPSE</a>
+      <div class="nav-links">
+        <a class="nav-link" href="#stack">Stack</a>
+        <a class="nav-link" href="#step-1">Passos</a>
+        <a class="nav-link" href="#cheatsheet">Cheat sheet</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="https://sinapse.club" target="_blank" rel="noopener">
+        Lista T03
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <div class="pill-badge">
+        <span class="new">2026</span>
+        <span class="text">Opus 4.7 disponivel publicamente</span>
+      </div>
+
+      <h1>O setup mais forte<br/><span class="accent">de devops com IA.</span></h1>
+
+      <p class="lead">
+        WARP terminal + Claude Code rodando <strong>Opus 4.7</strong> com <code>/effort xhigh</code>,
+        <code>/security-review</code> (Ultrareview) e o framework <strong>SINAPSE</strong> com
+        18 squads e 175+ agentes. O guia passo a passo pra subir tudo isso em ~12 minutos.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#step-1">
+          Comecar agora
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+        <a class="btn btn-ghost" href="#stack">Ver o que vai instalar</a>
+      </div>
+
+      <div class="trust-row">
+        <span class="trust-pill">macOS / Linux / Windows (WSL)</span>
+        <span class="trust-pill">Node 18+</span>
+        <span class="trust-pill">~12 min de setup</span>
+        <span class="trust-pill">100% terminal</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ STACK OVERVIEW ═══ -->
+  <section class="block" id="stack">
+    <div class="shell">
+      <span class="eyebrow">O que voce vai instalar</span>
+      <h2 class="section-title">Cinco camadas. Um stack. Zero atrito.</h2>
+      <p class="section-sub">
+        Cada peca resolve uma dor especifica. Juntas, viram o setup mais agressivo
+        de engenharia assistida por IA disponivel publicamente em 2026.
+      </p>
+
+      <div class="stack-grid">
+        <article class="stack-card">
+          <div class="num">01</div>
+          <h3>WARP</h3>
+          <p>Terminal moderno com blocks, AI inline, painel de comando rapido. Substitui iTerm/Terminal padrao.</p>
+          <div class="tag-row">
+            <span class="micro-tag">terminal</span>
+            <span class="micro-tag">macOS / Linux / Win</span>
+          </div>
+        </article>
+        <article class="stack-card">
+          <div class="num">02</div>
+          <h3>Claude Code</h3>
+          <p>CLI oficial da Anthropic. Edita codigo, roda comandos, le arquivos, executa subagentes. O cerebro da operacao.</p>
+          <div class="tag-row">
+            <span class="micro-tag">npm</span>
+            <span class="micro-tag">v2+</span>
+          </div>
+        </article>
+        <article class="stack-card">
+          <div class="num">03</div>
+          <h3>Opus 4.7</h3>
+          <p>Modelo mais capaz da Anthropic publicamente disponivel. SOTA em SWE-Bench, melhor em agentic coding e raciocinio longo.</p>
+          <div class="tag-row">
+            <span class="micro-tag">claude-opus-4-7</span>
+            <span class="micro-tag">1M context</span>
+          </div>
+        </article>
+        <article class="stack-card">
+          <div class="num">04</div>
+          <h3>Effort xhigh</h3>
+          <p>Modo de raciocinio mais profundo do que high — usa orcamento de thinking maximo. Para tarefas onde acertar importa mais que velocidade.</p>
+          <div class="tag-row">
+            <span class="micro-tag">/effort xhigh</span>
+            <span class="micro-tag">Opus 4.7 only</span>
+          </div>
+        </article>
+        <article class="stack-card">
+          <div class="num">05</div>
+          <h3>Ultrareview</h3>
+          <p>Skill <code>/security-review</code> que faz auditoria completa do diff antes do push. Acha vazamento de secret, SQLi, XSS, supply-chain risk.</p>
+          <div class="tag-row">
+            <span class="micro-tag">/security-review</span>
+            <span class="micro-tag">pre-commit</span>
+          </div>
+        </article>
+        <article class="stack-card">
+          <div class="num">06</div>
+          <h3>SINAPSE Framework</h3>
+          <p>18 squads especializados, 175+ agentes (developer, architect, devops, design, paid media...). Auto-routing por dominio. Story-first.</p>
+          <div class="tag-row">
+            <span class="micro-tag">npx sinapse-ai</span>
+            <span class="micro-tag">@eusoier</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="toc" style="margin-top: 48px;">
+        <div class="toc-title">Indice do guia</div>
+        <ol>
+          <li><a href="#prereq">Pre-requisitos</a></li>
+          <li><a href="#step-1">Passo 1 — Instalar WARP</a></li>
+          <li><a href="#step-2">Passo 2 — Instalar Claude Code</a></li>
+          <li><a href="#step-3">Passo 3 — Configurar Opus 4.7</a></li>
+          <li><a href="#step-4">Passo 4 — Ativar /effort xhigh</a></li>
+          <li><a href="#step-5">Passo 5 — Rodar Ultrareview (/security-review)</a></li>
+          <li><a href="#step-6">Passo 6 — Instalar SINAPSE Framework</a></li>
+          <li><a href="#step-7">Passo 7 — Primeiro fluxo end-to-end</a></li>
+          <li><a href="#cheatsheet">Cheat sheet de comandos</a></li>
+          <li><a href="#faq">Troubleshooting + FAQ</a></li>
+          <li><a href="#cta">Lista de espera T03</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PREREQUISITOS ═══ -->
+  <section class="block" id="prereq" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PRE-REQUISITOS</div>
+          <h3 class="step-title">Antes de comecar</h3>
+          <span class="step-time">~2 min</span>
+        </div>
+        <div class="step-body">
+          <p>Voce precisa ter instalado e funcionando:</p>
+          <ul>
+            <li><strong>Node.js 18+</strong> — recomendo 22 LTS. Verifique com <code>node -v</code>.</li>
+            <li><strong>Git</strong> — qualquer versao recente. <code>git --version</code>.</li>
+            <li><strong>Conta Anthropic</strong> — em <code>console.anthropic.com</code>. Plano Pro ou API com creditos.</li>
+            <li><strong>Terminal funcional</strong> — vamos trocar pelo WARP no Passo 1.</li>
+          </ul>
+
+          <h4>Verificacao rapida</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">~/projects</span>
+              <button class="copy-btn" data-copy="node -v && npm -v && git --version">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">node -v && npm -v && git --version</span>
+<span class="ln-out">v22.11.0</span>
+<span class="ln-out">10.9.0</span>
+<span class="ln-out">git version 2.50.1</span></pre>
+          </div>
+          <p>Se algo nao retornou versao, instale antes de seguir. <code>brew install node git</code> resolve em macOS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 1 — WARP ═══ -->
+  <section class="block" id="step-1" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 1</div>
+          <h3 class="step-title">Instalar o WARP</h3>
+          <span class="step-time">~2 min</span>
+        </div>
+        <div class="step-body">
+          <p>
+            <strong>Por que WARP?</strong> Terminal moderno com Rust por baixo, blocks (cada comando vira um card colapsavel),
+            AI inline pra completar comandos, painel de palette estilo VS Code, e tema bonito por padrao.
+            Ele nao bloqueia o Claude Code — pelo contrario, deixa o output dele 10x mais navegavel.
+          </p>
+
+          <h4>Download</h4>
+          <ul>
+            <li><strong>macOS / Linux:</strong> baixe em <code>warp.dev</code> e arraste pra Aplicacoes (ou use <code>brew install --cask warp</code>).</li>
+            <li><strong>Windows:</strong> existe versao oficial. Em WSL, voce roda Claude Code dentro do WSL e usa o WARP nativo do Windows como host.</li>
+          </ul>
+
+          <h4>Configuracao recomendada</h4>
+          <p>Abra Settings (<code>Cmd+,</code>) e ajuste:</p>
+          <ul>
+            <li><strong>Theme:</strong> qualquer dark, eu uso "Dracula+" ou "Tokyo Night".</li>
+            <li><strong>Font:</strong> JetBrains Mono ou Fira Code, tamanho 13-14.</li>
+            <li><strong>Shell:</strong> <code>zsh</code> (default no macOS) ou <code>bash</code>. Nao precisa trocar.</li>
+            <li><strong>AI:</strong> deixe ligada — ela complementa o Claude Code para sugestoes pontuais de comando.</li>
+            <li><strong>Blocks:</strong> ative "Auto-collapse long output". O Claude Code gera muito output — colapsar ajuda.</li>
+          </ul>
+
+          <div class="callout tip">
+            <strong>Dica:</strong> use <code>Cmd+P</code> no WARP pra abrir a palette. Funciona como o command-k de IDEs modernas e
+            voce navega historico de comandos por keyword (nao por seta-pra-cima).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 2 — CLAUDE CODE ═══ -->
+  <section class="block" id="step-2" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 2</div>
+          <h3 class="step-title">Instalar Claude Code</h3>
+          <span class="step-time">~2 min</span>
+        </div>
+        <div class="step-body">
+          <p>
+            Claude Code e o CLI oficial da Anthropic. Ele edita arquivos, roda comandos, le repos inteiros,
+            invoca subagentes e plugins. Voce passa o resto da sua vida dentro dele.
+          </p>
+
+          <h4>Instalacao (npm global)</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">install</span>
+              <button class="copy-btn" data-copy="npm install -g @anthropic-ai/claude-code">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">npm install -g @anthropic-ai/claude-code</span>
+<span class="ln-out">added 1 package in 8s</span>
+
+<span class="ln-prompt">$</span> <span class="ln-cmd">claude --version</span>
+<span class="ln-out">2.x.x</span></pre>
+          </div>
+
+          <h4>Login</h4>
+          <p>Rode <code>claude</code> em qualquer pasta. Ele abre o navegador pra OAuth no console da Anthropic. Se voce ja tem Pro/Team, e so aprovar.</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">~/projects/teste</span>
+              <button class="copy-btn" data-copy="claude">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">claude</span>
+<span class="ln-out">Opening browser to authenticate...</span>
+<span class="ln-out">Logged in as matheus.soier@icloud.com</span>
+
+<span class="ln-pink">>></span> ola, voce esta funcionando?</pre>
+          </div>
+
+          <div class="callout">
+            <strong>Plano recomendado:</strong> Claude Pro Max (US$ 100/mes) da uso pesado de Opus 4.7 sem
+            estourar limite. Plano API por uso funciona, mas a US$ 15/M output do Opus,
+            uma sessao xhigh longa some R$ 50 facil.
+          </div>
+
+          <h4>Inicializar o projeto</h4>
+          <p>Dentro do diretorio do seu projeto, rode <code>/init</code>. Ele varre a base e cria um <code>CLAUDE.md</code> com contexto do repo — isso vai economizar tokens em toda sessao futura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 3 — OPUS 4.7 ═══ -->
+  <section class="block" id="step-3" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 3</div>
+          <h3 class="step-title">Selecionar Opus 4.7</h3>
+          <span class="step-time">~30 seg</span>
+        </div>
+        <div class="step-body">
+          <p>
+            <strong>Opus 4.7</strong> e o modelo mais capaz da Anthropic publicamente disponivel em 2026. Ele bate todos os
+            anteriores em SWE-Bench Verified, tool-use e raciocinio agentico de longo horizonte.
+            E o que voce quer rodando quando o trabalho tem que sair certo.
+          </p>
+
+          <h4>Trocar o modelo no Claude Code</h4>
+          <p>Dentro de uma sessao do Claude Code, digite:</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">claude session</span>
+              <button class="copy-btn" data-copy="/model claude-opus-4-7">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-pink">>></span> <span class="ln-flag">/model</span> <span class="ln-str">claude-opus-4-7</span>
+<span class="ln-out">Model set to claude-opus-4-7 (Opus 4.7, 1M context)</span></pre>
+          </div>
+
+          <h4>Comparativo rapido (familia 4.x)</h4>
+          <div class="compare">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modelo</th>
+                  <th>Forca</th>
+                  <th>Velocidade</th>
+                  <th>Contexto</th>
+                  <th>Quando usar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Opus 4.7</strong></td>
+                  <td><span class="check">SOTA</span></td>
+                  <td>Media</td>
+                  <td class="num">1M</td>
+                  <td>Trabalho critico, refactor grande, planejamento</td>
+                </tr>
+                <tr>
+                  <td>Opus 4.6 (Fast)</td>
+                  <td>Alta</td>
+                  <td><span class="check">Rapida</span></td>
+                  <td class="num">1M</td>
+                  <td>Iteracao rapida, /fast mode</td>
+                </tr>
+                <tr>
+                  <td>Sonnet 4.6</td>
+                  <td>Alta</td>
+                  <td>Rapida</td>
+                  <td class="num">200K</td>
+                  <td>Tarefas medias, custo menor</td>
+                </tr>
+                <tr>
+                  <td>Haiku 4.5</td>
+                  <td>Media</td>
+                  <td><span class="check">Instantanea</span></td>
+                  <td class="num">200K</td>
+                  <td>Subagentes, scripts simples</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warn">
+            <strong>Cuidado com custo:</strong> Opus 4.7 custa ~5x Sonnet 4.6 por token. Use ele pro fluxo principal e
+            delegue subtarefas simples para Haiku via <code>Agent({subagent_type: "Explore"})</code>. SINAPSE faz isso automaticamente.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 4 — EFFORT xhigh ═══ -->
+  <section class="block" id="step-4" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 4</div>
+          <h3 class="step-title">Ativar /effort xhigh</h3>
+          <span class="step-time">~30 seg</span>
+        </div>
+        <div class="step-body">
+          <p>
+            <strong>O que e:</strong> <code>/effort</code> controla o orcamento de "thinking" (raciocinio interno) que o Opus 4.7
+            usa antes de cada resposta. Quanto maior, mais profundo e demorado.
+          </p>
+
+          <ul>
+            <li><strong>low</strong> — minimo, respostas instantaneas. Bom pra Q&A.</li>
+            <li><strong>medium</strong> — default. Equilibrado.</li>
+            <li><strong>high</strong> — raciocinio profundo. Maioria dos trabalhos serios.</li>
+            <li><strong>xhigh</strong> — mais profundo que high, logo abaixo do maximo. <strong>Opus 4.7 only.</strong></li>
+            <li><strong>max</strong> — orcamento maximo. Pra problemas onde acertar e tudo.</li>
+          </ul>
+
+          <h4>Como ativar</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">claude session</span>
+              <button class="copy-btn" data-copy="/effort xhigh">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-pink">>></span> <span class="ln-flag">/effort</span> <span class="ln-str">xhigh</span>
+<span class="ln-out">Set effort level to xhigh: Deeper reasoning than high, just below maximum (Opus 4.7 only)</span></pre>
+          </div>
+
+          <h4>Quando usar xhigh</h4>
+          <ul>
+            <li>Refactors arquiteturais que tocam multiplos modulos.</li>
+            <li>Debug de bug que voce ja gastou 30 min e nao achou.</li>
+            <li>Design de sistema novo (schema de DB, API contract).</li>
+            <li>Code review profundo de PR critico.</li>
+            <li>Pre-flight de Ultrareview (Passo 5) — combina muito bem.</li>
+          </ul>
+
+          <h4>Quando NAO usar xhigh</h4>
+          <ul>
+            <li>"Renomeia essa variavel" — desperdicio de orcamento.</li>
+            <li>"Roda o teste e me diz o erro" — high resolve.</li>
+            <li>Iteracao rapida de UI — usa /fast.</li>
+          </ul>
+
+          <div class="callout tip">
+            <strong>Padrao do Soier:</strong> entro em qualquer projeto novo com <code>/model claude-opus-4-7</code> +
+            <code>/effort xhigh</code>. Quando termino o planejamento e vou implementar coisas mecanicas,
+            baixo pra <code>high</code> ou troco pro <code>/fast</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 5 — ULTRAREVIEW ═══ -->
+  <section class="block" id="step-5" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 5</div>
+          <h3 class="step-title">Ultrareview com /security-review</h3>
+          <span class="step-time">~1 min</span>
+        </div>
+        <div class="step-body">
+          <p>
+            <code>/security-review</code> e um skill nativo do Claude Code que faz auditoria completa do diff
+            pendente (staged + unstaged + branch). Eu chamo isso de <strong>Ultrareview</strong> quando combinado com Opus 4.7
+            + effort xhigh — vira um pre-commit pra catar:
+          </p>
+
+          <ul>
+            <li><strong>Secrets vazados</strong> — API keys, tokens, .env commitados por engano.</li>
+            <li><strong>Injecao</strong> — SQLi, command injection, prompt injection em codigo de IA.</li>
+            <li><strong>XSS</strong> — render de HTML sem escape, dangerouslySetInnerHTML perigoso.</li>
+            <li><strong>Auth/AuthZ bypass</strong> — rotas sem middleware, IDOR, role checks faltando.</li>
+            <li><strong>Supply-chain</strong> — pacote suspeito, versao vulneravel, postinstall malicioso.</li>
+            <li><strong>OWASP Top 10</strong> em geral.</li>
+          </ul>
+
+          <h4>Como rodar (Ultrareview completo)</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">~/projects/seu-app</span>
+              <button class="copy-btn" data-copy="/model claude-opus-4-7
+/effort xhigh
+/security-review">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-pink">>></span> <span class="ln-flag">/model</span> <span class="ln-str">claude-opus-4-7</span>
+<span class="ln-pink">>></span> <span class="ln-flag">/effort</span> <span class="ln-str">xhigh</span>
+<span class="ln-pink">>></span> <span class="ln-flag">/security-review</span>
+
+<span class="ln-comment"># Claude vai:</span>
+<span class="ln-comment"># 1. Listar arquivos modificados</span>
+<span class="ln-comment"># 2. Ler cada um inteiro com contexto</span>
+<span class="ln-comment"># 3. Cruzar com OWASP Top 10 + heuristicas internas</span>
+<span class="ln-comment"># 4. Reportar findings por severidade (Critical / High / Medium / Low)</span>
+<span class="ln-comment"># 5. Sugerir patches concretos</span></pre>
+          </div>
+
+          <h4>Quando rodar</h4>
+          <ul>
+            <li><strong>Sempre</strong> antes de <code>git push</code> em branch que vai pra producao.</li>
+            <li>Antes de <code>npm publish</code> ou release de package publico.</li>
+            <li>Depois de mexer em rotas de auth, admin ou pagamento.</li>
+            <li>Em PRs que tocam <code>.env.example</code>, schemas de DB ou middleware.</li>
+          </ul>
+
+          <div class="callout warn">
+            <strong>Importante:</strong> Ultrareview detecta, ele nao corrige sozinho. Voce decide o que aceitar.
+            Findings de severidade "Low" frequentemente sao falso-positivo — leia antes de aplicar.
+          </div>
+
+          <h4>Hook automatico (opcional, avancado)</h4>
+          <p>Pra rodar antes de todo commit, adicione em <code>~/.claude/settings.json</code>:</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">~/.claude/settings.json</span>
+              <button class="copy-btn" data-copy='{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "command": "echo $TOOL_INPUT | grep -q \"git push\" && claude /security-review"
+      }
+    ]
+  }
+}'>Copiar</button>
+            </div>
+<pre class="code"><span class="ln-key">{</span>
+  <span class="ln-str">"hooks"</span><span class="ln-key">:</span> <span class="ln-key">{</span>
+    <span class="ln-str">"PreToolUse"</span><span class="ln-key">:</span> <span class="ln-key">[</span>
+      <span class="ln-key">{</span>
+        <span class="ln-str">"matcher"</span><span class="ln-key">:</span> <span class="ln-str">"Bash"</span><span class="ln-key">,</span>
+        <span class="ln-str">"command"</span><span class="ln-key">:</span> <span class="ln-str">"echo $TOOL_INPUT | grep -q 'git push' && claude /security-review"</span>
+      <span class="ln-key">}</span>
+    <span class="ln-key">]</span>
+  <span class="ln-key">}</span>
+<span class="ln-key">}</span></pre>
+          </div>
+          <p>Isso intercepta qualquer <code>git push</code> e roda Ultrareview antes — voce ainda pode aprovar/cancelar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 6 — SINAPSE ═══ -->
+  <section class="block" id="step-6" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 6</div>
+          <h3 class="step-title">Instalar SINAPSE Framework</h3>
+          <span class="step-time">~3 min</span>
+        </div>
+        <div class="step-body">
+          <p>
+            <strong>SINAPSE</strong> e um meta-framework que orquestra agentes especializados em cima do Claude Code.
+            Sao <strong>18 squads</strong> (developer, design, devops, paid media, copy, finance, brand, growth, research...) e
+            <strong>175+ agentes</strong> com persona, escopo e ferramentas proprias.
+          </p>
+
+          <p>Voce nao precisa decorar nada. Fala em portugues normal e o orquestrador ja roteia pro especialista certo.</p>
+
+          <h4>Em projeto novo</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">install</span>
+              <button class="copy-btn" data-copy="npx sinapse-ai init meu-projeto
+cd meu-projeto
+claude">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">npx sinapse-ai init meu-projeto</span>
+<span class="ln-out">Creating SINAPSE workspace...</span>
+<span class="ln-out">  ✓ .sinapse-ai/</span>
+<span class="ln-out">  ✓ .claude/agents/ (175 agents)</span>
+<span class="ln-out">  ✓ .claude/rules/</span>
+<span class="ln-out">  ✓ docs/{stories,prd,architecture}/</span>
+<span class="ln-out">  ✓ core-config.yaml</span>
+
+<span class="ln-prompt">$</span> <span class="ln-cmd">cd meu-projeto && claude</span></pre>
+          </div>
+
+          <h4>Em projeto que ja existe</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">~/projects/app-existente</span>
+              <button class="copy-btn" data-copy="cd seu-projeto
+npx sinapse-ai install">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">cd seu-projeto</span>
+<span class="ln-prompt">$</span> <span class="ln-cmd">npx sinapse-ai install</span>
+<span class="ln-out">Detected: Next.js 16 + TypeScript + Supabase</span>
+<span class="ln-out">Installing SINAPSE non-destructively (no overwrite)...</span>
+<span class="ln-out">  ✓ Brownfield mode enabled</span>
+<span class="ln-out">  ✓ Existing CI/configs preserved</span></pre>
+          </div>
+
+          <h4>Validacao</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">doctor</span>
+              <button class="copy-btn" data-copy="npx sinapse-ai doctor">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-prompt">$</span> <span class="ln-cmd">npx sinapse-ai doctor</span>
+<span class="ln-out">SINAPSE Doctor — checking environment</span>
+<span class="ln-out">  ✓ Node 22.11.0</span>
+<span class="ln-out">  ✓ Claude Code 2.x detected</span>
+<span class="ln-out">  ✓ 18/18 squads loaded</span>
+<span class="ln-out">  ✓ 175/175 agents registered</span>
+<span class="ln-out">  ✓ Constitution gates active</span>
+<span class="ln-out">All checks passed.</span></pre>
+          </div>
+
+          <h4>Os 18 squads (visao geral)</h4>
+          <div class="compare">
+            <table>
+              <thead>
+                <tr><th>Squad</th><th>Especialidade</th><th>Quando chamar</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>core</strong></td><td>Dev, QA, arquitetura, devops</td><td>Codigo, tests, deploy</td></tr>
+                <tr><td><strong>brand</strong></td><td>Identidade visual, naming</td><td>Logo, paleta, brand book</td></tr>
+                <tr><td><strong>design</strong></td><td>UX/UI, design system</td><td>Layout, componentes, fluxo</td></tr>
+                <tr><td><strong>copy</strong></td><td>Copywriting, persuasao</td><td>Headlines, LP, email</td></tr>
+                <tr><td><strong>content</strong></td><td>Editorial, social</td><td>Posts, threads, articles</td></tr>
+                <tr><td><strong>storytelling</strong></td><td>Narrativa, pitch</td><td>Apresentacao, video script</td></tr>
+                <tr><td><strong>paidmedia</strong></td><td>Google Ads, Meta, TikTok</td><td>Campanhas, criativos, otimizacao</td></tr>
+                <tr><td><strong>growth</strong></td><td>SEO, analytics, CRO</td><td>Funil, conversao, dados</td></tr>
+                <tr><td><strong>commercial</strong></td><td>Vendas, CRM, pipeline</td><td>Proposta, follow-up, objeção</td></tr>
+                <tr><td><strong>finance</strong></td><td>Pricing, modelagem</td><td>P&L, projecao, unit economics</td></tr>
+                <tr><td><strong>product</strong></td><td>Roadmap, descoberta</td><td>PRD, OKR, priorização</td></tr>
+                <tr><td><strong>research</strong></td><td>Mercado, concorrencia</td><td>TAM/SAM, benchmark, insight</td></tr>
+                <tr><td><strong>animations</strong></td><td>Motion, Framer, Three.js</td><td>Hero animado, transicao</td></tr>
+                <tr><td><strong>cyber</strong></td><td>Security, pentest</td><td>Audit, hardening, OWASP</td></tr>
+                <tr><td><strong>cloning</strong></td><td>Voz/persona do usuario</td><td>Tom de marca, ghostwriting</td></tr>
+                <tr><td><strong>courses</strong></td><td>Educacional, didatica</td><td>Modulo, aula, exercicio</td></tr>
+                <tr><td><strong>council</strong></td><td>Conselho estrategico</td><td>Decisao critica, second opinion</td></tr>
+                <tr><td><strong>claude</strong></td><td>Mastery do proprio Claude Code</td><td>MCP, hook, skill, plugin</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Como invocar:</strong> Voce nao precisa. Fala "preciso de uma campanha de Meta Ads pra clinica X" e
+            o orquestrador delega pro <code>@paidmedia-orqx</code> automaticamente. Mas se quiser, pode chamar manual com
+            <code>@nome-do-agente</code> ou <code>/SINAPSE:agents:nome</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STEP 7 — PRIMEIRO FLUXO ═══ -->
+  <section class="block" id="step-7" style="padding-top: 0;">
+    <div class="shell">
+      <div class="step">
+        <div class="step-meta">
+          <div class="step-num">PASSO 7</div>
+          <h3 class="step-title">Primeiro fluxo end-to-end</h3>
+          <span class="step-time">~5 min</span>
+        </div>
+        <div class="step-body">
+          <p>Vamos rodar um ciclo completo: briefing -> story -> implementacao -> review -> push. Isso e o coracao do SINAPSE.</p>
+
+          <h4>1. Briefing em linguagem natural</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">claude session</span>
+              <button class="copy-btn" data-copy="quero adicionar dark mode no app, com toggle no header e persistencia em localStorage">Copiar</button>
+            </div>
+<pre class="code"><span class="ln-pink">>></span> <span class="ln-cmd">quero adicionar dark mode no app, com toggle no header e persistencia em localStorage</span>
+
+<span class="ln-out">[orquestrador] Absorvi o briefing. Delegando para @sprint-lead pra criar a story primeiro.</span>
+<span class="ln-out">[sprint-lead] Criando story em docs/stories/...</span></pre>
+          </div>
+
+          <h4>2. Story criada e validada (automatico)</h4>
+          <p>O <code>@sprint-lead</code> cria <code>docs/stories/0042-dark-mode.md</code> com criterios de aceite.
+          O <code>@product-lead</code> valida e marca como <code>Ready</code>. So entao a implementacao comeca.</p>
+
+          <div class="callout tip">
+            <strong>Por que isso importa:</strong> A Constitution do SINAPSE (Article III) bloqueia codigo sem story.
+            Isso parece chato no comeco, mas em 2 semanas voce tem documentacao automatica de tudo que foi feito.
+          </div>
+
+          <h4>3. Implementacao</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">implementacao</span>
+              <button class="copy-btn" data-copy="">&nbsp;</button>
+            </div>
+<pre class="code"><span class="ln-out">[developer] Implementando story 0042...</span>
+<span class="ln-out">  ✓ src/components/theme-toggle.tsx criado</span>
+<span class="ln-out">  ✓ src/lib/theme-store.ts criado</span>
+<span class="ln-out">  ✓ src/app/layout.tsx editado</span>
+<span class="ln-out">  ✓ tailwind.config.ts atualizado (darkMode: class)</span>
+<span class="ln-out">[developer] Pronto. Passando pra @quality-gate.</span></pre>
+          </div>
+
+          <h4>4. QA + Ultrareview</h4>
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">qa</span>
+              <button class="copy-btn" data-copy="">&nbsp;</button>
+            </div>
+<pre class="code"><span class="ln-out">[quality-gate] Rodando lint + typecheck + tests...</span>
+<span class="ln-out">  ✓ 0 lint errors</span>
+<span class="ln-out">  ✓ 0 type errors</span>
+<span class="ln-out">  ✓ 24/24 tests passing</span>
+<span class="ln-out">[quality-gate] Rodando /security-review...</span>
+<span class="ln-out">  ✓ No critical findings. Passing gate.</span></pre>
+          </div>
+
+          <h4>5. Push (apenas @devops pode)</h4>
+          <p>SINAPSE tem regra constitucional: <strong>so o agente <code>@devops</code> pode rodar <code>git push</code></strong>.
+          Isso garante que toda subida passou pelo fluxo. O orquestrador delega automaticamente.</p>
+
+          <div class="terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-label">deploy</span>
+              <button class="copy-btn" data-copy="">&nbsp;</button>
+            </div>
+<pre class="code"><span class="ln-out">[devops] Verificando branch protection...</span>
+<span class="ln-out">  ✓ Branch caio/feat/dark-mode criada</span>
+<span class="ln-out">  ✓ Commit conventional + ref a story 0042</span>
+<span class="ln-out">  ✓ Pushed to origin</span>
+<span class="ln-out">  ✓ PR aberto: #142 — Add dark mode toggle</span></pre>
+          </div>
+
+          <p>
+            <strong>Pronto.</strong> Em ~10 min voce saiu de "quero dark mode" pra PR aberto, com story documentada,
+            tests passando, security review limpa e branch correto. <strong>Sem voce tocar em git.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CHEAT SHEET ═══ -->
+  <section class="block" id="cheatsheet" style="background: var(--surface-2);">
+    <div class="shell">
+      <span class="eyebrow">Cheat sheet</span>
+      <h2 class="section-title">Comandos que voce vai usar todo dia</h2>
+      <p class="section-sub">Comandos mais frequentes do Claude Code + SINAPSE. Salva esse link nos favoritos.</p>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h4>Modelo &amp; Effort</h4>
+          <div class="cheat-list">
+            <div class="cheat-item"><code>/model claude-opus-4-7</code><span>Modelo mais forte</span></div>
+            <div class="cheat-item"><code>/model claude-sonnet-4-6</code><span>Mais rapido, mais barato</span></div>
+            <div class="cheat-item"><code>/effort xhigh</code><span>Raciocinio profundo</span></div>
+            <div class="cheat-item"><code>/effort high</code><span>Default pra trabalho serio</span></div>
+            <div class="cheat-item"><code>/fast</code><span>Liga modo Opus 4.6 rapido</span></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <h4>Sessao</h4>
+          <div class="cheat-list">
+            <div class="cheat-item"><code>/init</code><span>Cria CLAUDE.md do projeto</span></div>
+            <div class="cheat-item"><code>/clear</code><span>Limpa contexto da sessao</span></div>
+            <div class="cheat-item"><code>/compact</code><span>Compacta sem perder contexto</span></div>
+            <div class="cheat-item"><code>/help</code><span>Lista todos comandos</span></div>
+            <div class="cheat-item"><code>!comando</code><span>Roda shell sem sair do Claude</span></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <h4>Review &amp; Security</h4>
+          <div class="cheat-list">
+            <div class="cheat-item"><code>/security-review</code><span>Ultrareview completo</span></div>
+            <div class="cheat-item"><code>/review</code><span>Review de PR</span></div>
+            <div class="cheat-item"><code>/simplify</code><span>Reduz complexidade</span></div>
+            <div class="cheat-item"><code>/less-permission-prompts</code><span>Reduz prompts repetitivos</span></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <h4>SINAPSE</h4>
+          <div class="cheat-list">
+            <div class="cheat-item"><code>npx sinapse-ai init</code><span>Inicia projeto novo</span></div>
+            <div class="cheat-item"><code>npx sinapse-ai install</code><span>Adiciona em projeto existente</span></div>
+            <div class="cheat-item"><code>npx sinapse-ai doctor</code><span>Diagnostica problemas</span></div>
+            <div class="cheat-item"><code>@sinapse-orqx</code><span>Chama o master</span></div>
+            <div class="cheat-item"><code>*help</code><span>Comandos do agente ativo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="block" id="faq">
+    <div class="shell">
+      <span class="eyebrow">FAQ &amp; Troubleshooting</span>
+      <h2 class="section-title">Perguntas comuns</h2>
+
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Vale a pena pagar Claude Pro Max ($100) so pra usar Opus 4.7?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Se voce usa Claude Code mais de 1h por dia, sim — a API por uso passa de $200/mes facil em sessoes pesadas com xhigh. O Pro Max e flat e nao tem limite de qualidade. Se voce so consulta esporadicamente, Pro normal ($20) ja resolve.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>SINAPSE funciona em projeto que ja existe (brownfield)?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Sim. <code>npx sinapse-ai install</code> detecta o projeto, respeita configs existentes e nao sobrescreve nada. Roda em modo brownfield: l e o codigo antes de propor mudancas, mantem suas convencoes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>O Ultrareview substitui um pentester profissional?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Nao. Ele resolve a camada de pre-commit (vazamento de secret, OWASP comum, padroes obvios). Pra producao critica voce ainda precisa de pentest periodico, WAF e monitoramento. Mas elimina 80% dos erros estupidos antes de chegar em main.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Posso usar Codex CLI ou Cursor no lugar do Claude Code?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>SINAPSE foi desenhado pra Claude Code (estrutura de subagentes, MCP, hooks, skills). Roda em Codex CLI tambem com adaptacao, mas voce perde o fluxo nativo de delegacao. Cursor e IDE — nao roda CLI agentico no mesmo modelo. Recomendado: Claude Code.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span><code>/effort xhigh</code> nao aparece — o que faco?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Voce precisa estar com <code>claude-opus-4-7</code> ativo. Rode <code>/model claude-opus-4-7</code> primeiro, depois <code>/effort xhigh</code>. Em Sonnet/Haiku, xhigh nao existe.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>O Claude Code travou no meio de uma sessao longa. E recuperavel?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Sim. Rode <code>claude --continue</code> na mesma pasta — ele recupera a ultima sessao com contexto. Se o problema for memoria, <code>/compact</code> antes ajuda. Em sessao com SINAPSE, o estado fica em <code>docs/stories/</code> entao mesmo perdendo contexto voce continua de onde parou.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Quanto custa rodar tudo isso por mes?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p><strong>Setup minimo:</strong> Claude Pro $20/mes + WARP gratis + SINAPSE gratis = $20/mes. <strong>Setup pesado:</strong> Claude Pro Max $100/mes (uso ilimitado de Opus 4.7) + WARP gratis + SINAPSE gratis = $100/mes. Comparado a contratar 1 dev junior ($3-5K/mes), e barato pra absurdo.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>SINAPSE roda em Windows?</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <div class="faq-a">
+            <p>Roda via WSL2. Instale Ubuntu pelo Microsoft Store, instale Node + Git dentro dele, e rode tanto Claude Code quanto <code>npx sinapse-ai</code> dentro do WSL. WARP nativo do Windows funciona como host.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA → SINAPSE T03 ═══ -->
+  <section class="final-cta" id="cta">
+    <div class="final-cta-bg" aria-hidden="true"></div>
+    <div class="shell final-cta-inner">
+      <div class="pill-badge" style="margin-bottom: 24px;">
+        <span class="new">T03</span>
+        <span class="text">Lista de espera aberta · Vagas limitadas</span>
+      </div>
+
+      <h2>Quer aprender isso<br/>direto da fonte?</h2>
+
+      <p>
+        Esse stack — Claude Code + Opus 4.7 + xhigh + Ultrareview + SINAPSE — e o que ensino dentro do
+        <strong>SINAPSE</strong>, comunidade fechada de devops com IA. <strong>T01 esgotou em 8 dias</strong>,
+        <strong>T02 ja fechou o carrinho</strong>. T03 abre em breve e a lista de espera tem prioridade absoluta.
+      </p>
+
+      <div class="meta-row">
+        <div class="stat"><strong>40+</strong> <span>profissionais ja passaram</span></div>
+        <div class="stat"><strong>18</strong> <span>squads, 175+ agentes</span></div>
+        <div class="stat"><strong>2026</strong> <span>conteudo atualizado p/ Opus 4.7</span></div>
+      </div>
+
+      <div class="cta-row" style="margin-top: 36px;">
+        <a class="btn btn-primary" href="https://sinapse.club" target="_blank" rel="noopener">
+          Entrar na lista de espera T03
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+      </div>
+
+      <p style="margin-top: 24px; font-size: 12px; color: var(--text-3);">
+        Sem spam. Voce so recebe o link de matricula quando T03 abrir.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        Guia mantido por <a href="https://github.com/Matheus-soier" target="_blank" rel="noopener">@eusoier</a> · 2026
+      </div>
+      <div>
+        <a href="https://sinapse.club" target="_blank" rel="noopener">sinapse.club</a> ·
+        <a href="https://github.com/Matheus-soier/claude-opus-4-7-warp-sinapse" target="_blank" rel="noopener">codigo no GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
+        if (!open) item.classList.add('open');
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var text = btn.getAttribute('data-copy') || '';
+        if (!text || text.trim() === '') return;
+        navigator.clipboard.writeText(text).then(function () {
+          var original = btn.textContent;
+          btn.textContent = 'Copiado';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+    });
+
+    // Smooth nav offset for fixed header
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (!id || id === '#' || id.length < 2) return;
+        var el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
